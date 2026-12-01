@@ -1,5 +1,7 @@
 # COVERA — COVER 코드 커버리지를 위한 AI 에이전트
 
+[![SuresoftTechnologies/covera-plugin MCP server](https://glama.ai/mcp/servers/SuresoftTechnologies/covera-plugin/badges/score.svg)](https://glama.ai/mcp/servers/SuresoftTechnologies/covera-plugin)
+
 > English: [README.md](README.md)
 
 COVERA(COVER AI Agent)는 Claude Code, Codex CLI, Cursor, GitHub Copilot 등의 코딩 에이전트에서 COVER 코드 커버리지를 사용할 수 있게 해 주는 AI 에이전트입니다. "이 프로젝트 커버리지 빌드해줘"처럼 요청하면 COVERA가 C/C++, C#, Java 프로젝트의 원본 빌드를 파악합니다. CMake, Make, Visual Studio/MSBuild, STM32CubeIDE, C#(COVER Toolbox), Java(JACOV CLI, Maven, Gradle)를 지원합니다. 이어서 원본 출력 경로를 유지한 채 COVER 계측 빌드를 수행하고, 빌드 종료 코드로 결과를 판정한 뒤, 성공한 설정을 남겨 두어 이후에도 IDE나 명령행에서 다시 빌드할 수 있게 합니다. 또한 COVER 서버에 저장된 모듈의 커버리지 결과를 조회하며, C/C++ 분석 오류로 빠진 파일의 툴체인 설정 수정안을 COVER 서버에서 검증해 복구합니다.
