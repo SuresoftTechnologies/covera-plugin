@@ -1,5 +1,7 @@
 # COVERA — AI Agent for COVER Code Coverage
 
+[![SuresoftTechnologies/covera-plugin MCP server](https://glama.ai/mcp/servers/SuresoftTechnologies/covera-plugin/badges/score.svg)](https://glama.ai/mcp/servers/SuresoftTechnologies/covera-plugin)
+
 > 한국어: [README.ko.md](README.ko.md)
 
 COVERA (COVER AI Agent) is an AI agent that lets you use COVER code coverage in coding agents such as Claude Code, Codex CLI, Cursor, and GitHub Copilot. Describe what you want, such as "make a coverage build of this project", and COVERA identifies the project's original build for C/C++, C#, and Java across CMake, Make, Visual Studio/MSBuild, STM32CubeIDE, C# (COVER Toolbox), and Java (JACOV CLI, Maven, Gradle). It then runs the COVER instrumented build while keeping the original output paths, judges the result by the build's exit code, and keeps the successful setup so you can rebuild later from your IDE or the command line. It also looks up a module's coverage results stored on the COVER server, and recovers C/C++ files excluded by analysis errors by verifying a toolchain configuration fix on the COVER server.
