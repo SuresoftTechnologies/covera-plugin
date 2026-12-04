@@ -105,7 +105,7 @@ Gradle은 원본 빌드에 관찰용 init script를 넣어 실제 컴파일러 m
 
 실행기의 키 확인은 최초 대화에서 입력을 받는 절차와 별개다. 실행기를 직접 호출하거나 작업 재개 중 키 전달이 누락된 경우에도, 키 없이 서버 작업을 진행하지 않도록 확인한다. 이때의 중단·재개는 아래 ‘실패와 대기’ 절을 따른다.
 
-커버리지 빌드 요청 자체가 Open API에는 사용자가 알려준(또는 캐시 파일의) 메인 웹 서버 URL, Java 계측에는 `cover_jacov.json.url`을 사용하여 필요한 빌드·계측 정보를 전송하는 것을 허용하므로 별도 전송 승인을 묻지 않는다. `CODESCROLL_TM_SERVER_URL`은 Local Agent의 remote-service 연결에만 사용한다. 각 주소는 역할이 다르므로 원점이 같아야 한다고 판단하지 않는다.
+커버리지 빌드는 Open API에는 사용자가 알려준(또는 캐시 파일의) 메인 웹 서버 URL, Java 계측에는 `cover_jacov.json.url`을 사용하여 필요한 빌드·계측 정보를 전송한다. `CODESCROLL_TM_SERVER_URL`은 Local Agent의 remote-service 연결에만 사용한다. 각 주소는 역할이 다르므로 원점이 같아야 한다고 판단하지 않는다.
 
 C/C++·STM32CubeIDE·C#은 제품이 만든 하드웨어 ID로 `GET /v1/agent`를 조회하고, 없을 때만 `POST /v1/agent`로 등록한다.
 
