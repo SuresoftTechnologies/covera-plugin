@@ -28,7 +28,7 @@ COVERA가 COVER의 결과를 대신하지는 않습니다. 계측과 측정을 �
 
 ## Claude 디렉터리 배포본
 
-이 Claude 디렉터리 배포본에는 COVERA 스킬만 들어 있습니다. 스킬이 실행하는 스크립트, Python 런타임, 선택 사항인 MCP 서버는 포함하지 않습니다. 스킬은 COVER EE Local Agent에 함께 설치되는 COVERA Agent Kit(`agent_kit`)을 실행합니다. 스크립트는 `agent_kit/plugins/skills/`에, Python은 `agent_kit/python/`에 있습니다. 따라서 제품 기능을 쓰려면 Agent Kit이 포함된 COVER EE Local Agent 4.9(4 Service Pack 9) 이상이 필요합니다.
+이 Claude 디렉터리 배포본에는 COVERA 스킬만 들어 있습니다. 스킬이 실행하는 스크립트, `cover-ee-coverage-build` 스킬의 참조 문서, Python 런타임, 선택 사항인 MCP 서버는 포함하지 않습니다. 스킬은 COVER EE Local Agent에 함께 설치되는 COVERA Agent Kit(`agent_kit`)을 실행합니다. 스크립트는 `agent_kit/plugins/skills/`에, 커버리지 빌드 참조 문서는 `agent_kit/plugins/skills/cover-ee-coverage-build/references/`에, Python은 `agent_kit/python/`에 있습니다.
 
 스크립트와 MCP 서버는 [전체 소스 저장소](https://github.com/SuresoftTechnologies/covera-plugin/tree/main)에서도 볼 수 있습니다.
 

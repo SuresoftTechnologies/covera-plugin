@@ -28,7 +28,7 @@ The skills in this repository work with a COVER EE Local Agent installation. The
 
 ## Claude directory package
 
-This Claude directory distribution contains the COVERA Skills only. It does not bundle the scripts the skills run, a Python runtime, or the optional MCP server. The skills run the COVERA Agent Kit (`agent_kit`) that ships with the COVER EE Local Agent: its scripts under `agent_kit/plugins/skills/` and the Python under `agent_kit/python/`. Product-backed actions therefore require COVER EE Local Agent 4.9 (4 Service Pack 9) or later, which includes the Agent Kit.
+This Claude directory distribution contains the COVERA Skills only. It does not bundle the scripts the skills run, the reference documents of the `cover-ee-coverage-build` skill, a Python runtime, or the optional MCP server. The skills run the COVERA Agent Kit (`agent_kit`) that ships with the COVER EE Local Agent: its scripts under `agent_kit/plugins/skills/`, the coverage-build reference documents under `agent_kit/plugins/skills/cover-ee-coverage-build/references/`, and the Python under `agent_kit/python/`.
 
 The [full source repository](https://github.com/SuresoftTechnologies/covera-plugin/tree/main) also contains the scripts and the optional MCP server.
 

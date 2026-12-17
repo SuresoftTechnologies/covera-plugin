@@ -7,15 +7,16 @@ disable-model-invocation: false
 
 ## 설치 경로와 실행 런타임
 
-이 스킬 패키지에는 실행 코드가 없다. 실행 코드와 Python 런타임은 COVER EE Local Agent에 포함된 COVERA Agent Kit(`agent_kit`)에 있고, 이 스킬은 그 코드를 실행하도록 안내한다. 이 문서와 `references/`의 링크는 지금 읽은 SKILL.md의 부모 디렉터리(SKILL_ROOT) 기준이다.
+이 스킬 패키지에는 실행 코드가 없다. 실행 코드와 Python 런타임은 COVER EE Local Agent에 포함된 COVERA Agent Kit(`agent_kit`)에 있고, 이 스킬은 그 코드를 실행하도록 안내한다. 참조 문서도 이 패키지에 없고 Agent Kit에 있다.
 
 첫 실행 전에 아래 값을 한 번 확인하고 같은 대화에서 재사용한다. `${...}` 표기는 설명용이며 자동 설정된 환경변수가 아니다. 실행할 때 실제 절대경로로 바꾸고 따옴표로 감싼다.
 
 - `INSTALL_PATH`: 환경 변수 `CODESCROLL_TM_INSTALL_PATH`의 값이다. 값이 없거나 아래 확인에 실패하면 Local Agent 설치 폴더 경로를 사용자에게 요청하고 입력을 기다린다. 다른 위치를 추측해 탐색하지 않고 환경변수를 수정하지 않는다.
 - `KIT_PYTHON`: Agent Kit에 포함된 Python이다. Windows는 `${INSTALL_PATH}/agent_kit/python/python.exe`, Linux는 `${INSTALL_PATH}/agent_kit/python/bin/python3`이다. 시스템 Python이나 PATH의 Python을 쓰지 않는다.
 - `KIT_SKILL_ROOT`: `${INSTALL_PATH}/agent_kit/plugins/skills/cover-ee-coverage-build`이다. 이 스킬의 스크립트(`scripts/`)와 실행 중에 읽는 데이터 파일이 여기에 있다.
+- 참조 문서: `${KIT_SKILL_ROOT}/references/*.md`(`${INSTALL_PATH}/agent_kit/plugins/skills/cover-ee-coverage-build/references/`)이다. 이 문서의 `references/...` 경로는 모두 이 위치를 가리키며, 스크립트처럼 Agent Kit에서 읽는다. 참조 문서 안의 `${SKILL_ROOT}`는 `${KIT_SKILL_ROOT}`로, 경로 없이 쓴 `python`은 `"${KIT_PYTHON}"`으로 바꿔 실행한다.
 
-`KIT_PYTHON`과 `${KIT_SKILL_ROOT}/scripts/cover_workflow_runner.py`, `${KIT_SKILL_ROOT}/scripts/cover_auth.py`가 모두 있어야 진행한다.
+`KIT_PYTHON`과 `${KIT_SKILL_ROOT}/scripts/cover_workflow_runner.py`, `${KIT_SKILL_ROOT}/scripts/cover_auth.py`, `${KIT_SKILL_ROOT}/references/workflow.md`가 모두 있어야 진행한다.
 하나라도 없으면 프로젝트 조사·빌드·서버 연결을 시작하지 말고 아래 안내를 보여준 뒤 멈춘다. 실행 코드를 다른 곳에서 내려받거나 직접 작성해 대신하지 않는다.
 
 ```text
@@ -33,6 +34,7 @@ disable-model-invocation: false
 
 이 스킬의 실행 코드와 파서 설정은 Agent Kit의 `${KIT_SKILL_ROOT}/scripts/`, `${KIT_SKILL_ROOT}/assets/`에 있다.
 주 진입점은 `${KIT_SKILL_ROOT}/scripts/cover_workflow_runner.py`, 인증 진입점은 `${KIT_SKILL_ROOT}/scripts/cover_auth.py`이며 모두 `"${KIT_PYTHON}"`으로 실행한다. 분석 대상 프로젝트의 작업 디렉터리는 바꾸지 않는다.
+참조 문서는 Agent Kit의 `${KIT_SKILL_ROOT}/references/`에 있으며, 이 문서가 안내하는 참조 문서는 모두 이 경로에서 읽는다.
 
 ## 같은 프로젝트의 중복 실행
 
@@ -50,14 +52,14 @@ Windows에서 이 버전은 빈 잠금 파일의 EOF 뒤 고정 구간을 잠근
 
 C/C++, C#, Java의 원본 빌드 방법을 확인하고 COVER 커버리지 빌드를 수행한다. 실행 명령의 종료 코드로 빌드 결과를 판정하고, 성공한 설정을 스킬 없이 다시 사용할 수 있도록 남긴다.
 
-커버리지 빌드 결과와 재사용 설정 적용 결과는 구분한다. 빌드 성공 후에는 설정 적용을 진행하고 IDE 또는 수동 명령으로 다시 빌드하는 방법을 안내한다. 설정 적용에 실패하면 빌드 성공은 유지하되 적용 실패 원인·복구 결과·남은 작업을 별도로 보고한다. 자세한 기준은 [워크플로의 범위와 완료 기준](references/workflow.md#범위와-완료-기준)을 따른다.
+커버리지 빌드 결과와 재사용 설정 적용 결과는 구분한다. 빌드 성공 후에는 설정 적용을 진행하고 IDE 또는 수동 명령으로 다시 빌드하는 방법을 안내한다. 설정 적용에 실패하면 빌드 성공은 유지하되 적용 실패 원인·복구 결과·남은 작업을 별도로 보고한다. 자세한 기준은 [워크플로의 범위와 완료 기준](${KIT_SKILL_ROOT}/references/workflow.md#범위와-완료-기준)을 따른다.
 
 환경별로 이후 빌드에 사용할 설정은 다음과 같다.
 
 - Visual Studio와 C#은 IDE의 다음 Rebuild에 사용할 연결을 유지한다.
 - STM32CubeIDE는 검증한 설정을 Agent `gcc.config`에 적용한다. 선택한 빌드 구성의 CDT 프로젝트 환경에는 래퍼 디렉터리를 맨 앞에 둔 `PATH`와 `COVER_BR_CONFIG=gcc.config`를 유지한다. 사용자는 별도 Environment 설정 없이 IDE에서 같은 구성을 Clean/Rebuild한다.
 - CMake·Make·Maven·Gradle은 명령행 주입이 성공하면 프로젝트 빌드 파일을 수정하지 않고 검증된 재실행 명령을 제공한다.
-- Java의 실제 빌드 도구가 Maven·Gradle이 아니면 JACOV CLI를 사용한다. 기본은 별도 디렉터리에 계측하고 고객 빌드의 컴파일 입력을 그쪽으로 연결하는 방식이다. 성공한 빌드 파일 수정본은 유지한다. 소스 경로가 빌드 프로그램 내부에 고정되어 입력을 바꾸려면 빌드 로직을 크게 수정해야 하는 경우에만 `IN_PLACE`를 선택한다. 이때는 원본 소스를 백업하고 빌드 동안만 계측본을 적용하며, 성공·실패와 관계없이 소스를 복구한다. 재실행도 `.cover-ee` 명령으로 계측·빌드·복구를 반복한다. 스크립트가 Maven·Gradle을 호출하면 해당 플러그인 방식을 유지한다. 선택 기준과 복구 절차는 [Java 문서](references/java.md)를 따른다.
+- Java의 실제 빌드 도구가 Maven·Gradle이 아니면 JACOV CLI를 사용한다. 기본은 별도 디렉터리에 계측하고 고객 빌드의 컴파일 입력을 그쪽으로 연결하는 방식이다. 성공한 빌드 파일 수정본은 유지한다. 소스 경로가 빌드 프로그램 내부에 고정되어 입력을 바꾸려면 빌드 로직을 크게 수정해야 하는 경우에만 `IN_PLACE`를 선택한다. 이때는 원본 소스를 백업하고 빌드 동안만 계측본을 적용하며, 성공·실패와 관계없이 소스를 복구한다. 재실행도 `.cover-ee` 명령으로 계측·빌드·복구를 반복한다. 스크립트가 Maven·Gradle을 호출하면 해당 플러그인 방식을 유지한다. 선택 기준과 복구 절차는 [Java 문서](${KIT_SKILL_ROOT}/references/java.md)를 따른다.
 
 프로그램 측정 데이터 확인과 서버 Module 조회는 사용자가 별도로 요청했을 때만 수행한다. 이 두 항목은 커버리지 빌드의 성공 조건에 포함하지 않는다.
 
@@ -68,15 +70,15 @@ C/C++, C#, Java의 원본 빌드 방법을 확인하고 COVER 커버리지 빌�
 - `CODESCROLL_TM_SERVER_URL`은 Local Agent가 `tm-remote-service`에 연결할 때 쓰는 주소다. COVER 메인 웹 서버/Open API 주소로 사용하거나, scheme·port·path를 바꿔 메인 서버 주소를 추측하지 않는다. 사용자가 제공한 메인 웹 서버 URL이나 유효한 접속 정보 캐시가 없으면 환경변수 값이 있어도 사용자에게 주소를 요청하고 입력을 기다린다. 입력 전에는 서버 연결을 시도하지 않는다.
 - AI Agent는 먼저 `${CODESCROLL_TM_INSTALL_PATH}/agent_kit/open-api-credentials.json`에 유효한 Open API 메인 웹 서버 URL·Access Key가 캐시돼 있는지 확인한다. 두 값은 한 쌍으로 취급하며, 이번 작업의 Open API 서버 주소와 일치할 때만 캐시 키를 재사용한다. 다른 서버를 지정했다면 이번 실행에 제공된 키를 사용하고, 없으면 해당 서버용 키를 요청한다. 기존 캐시는 자동으로 덮어쓰지 않는다. 최초 사용자 요청과 사용할 수 있는 캐시에 프로젝트 경로, COVER Access Key 또는 메인 웹 서버 URL이 없으면 누락된 값을 한 번에 채팅으로 요청하고 입력을 기다린다. URL을 요청할 때에는 “COVER Open API가 제공되는 메인 웹 서버 URL을 알려주세요. (예: https://cover.example.com:4009)”라고 안내한다. 입력을 받은 뒤 프로젝트 조사와 원본 빌드를 시작하되, 키는 첫 서버 작업 전까지 인증에 사용하지 않는다.
 - “평소 사용하는 원본 빌드 명령이나 스크립트가 있으면 알려주세요. 없다면 프로젝트 파일을 분석해 자동으로 찾겠습니다.”라고 선택적으로 안내한다. 받은 문자열을 그대로 실행하지 말고 구성 항목을 나눈 계획으로 검증한다.
-- Local Agent의 remote-service URL은 환경 변수 `CODESCROLL_TM_SERVER_URL`, Local Agent 경로는 `CODESCROLL_TM_INSTALL_PATH`에서 읽고, 값이 없거나 유효하지 않을 때만 요청한다. 실행기의 `--server-url`은 remote-service 주소이며, 사용자가 입력한 메인 웹 서버 주소는 `--open-api-server-url`로 전달한다. Open API는 이 주소를 정규화한 HTTPS 원점으로 호출하며, remote-service와 같은 host·port일 필요는 없다. 알려진 host나 포트를 순서대로 탐색하지 않는다. Local Agent에는 환경변수에 설정된 scheme·host·port·path를 유지하며, [WSL HTTP loopback 예외](references/security-and-api.md#wsl에서-windows-서버에-연결하는-경우) 외에는 바꾸지 않는다. 환경변수 자체도 수정하지 않는다.
+- Local Agent의 remote-service URL은 환경 변수 `CODESCROLL_TM_SERVER_URL`, Local Agent 경로는 `CODESCROLL_TM_INSTALL_PATH`에서 읽고, 값이 없거나 유효하지 않을 때만 요청한다. 실행기의 `--server-url`은 remote-service 주소이며, 사용자가 입력한 메인 웹 서버 주소는 `--open-api-server-url`로 전달한다. Open API는 이 주소를 정규화한 HTTPS 원점으로 호출하며, remote-service와 같은 host·port일 필요는 없다. 알려진 host나 포트를 순서대로 탐색하지 않는다. Local Agent에는 환경변수에 설정된 scheme·host·port·path를 유지하며, [WSL HTTP loopback 예외](${KIT_SKILL_ROOT}/references/security-and-api.md#wsl에서-windows-서버에-연결하는-경우) 외에는 바꾸지 않는다. 환경변수 자체도 수정하지 않는다.
 - Java JACOV 서버 주소는 `cover_jacov.json.url`에서 읽는다. JACOV 주소에는 위 HTTPS 변환을 적용하지 않으며 Open API 서버와 동일한 protocol·host·port도 요구하지 않는다.
 - 프로젝트 조사와 원본 빌드는 인증 없이 수행한다. 최초 대화에서 받은(또는 캐시 파일에서 읽은) COVER Access Key는 현재 대화·인증 프로세스의 메모리에만 보관하고, 원본 빌드 뒤 첫 서버 작업 직전에만 `"${KIT_PYTHON}" "${KIT_SKILL_ROOT}/scripts/cover_auth.py" -- <실행기 인자>`의 메모리 전용 인증 세션으로 전달한다. 새 호출에는 이전 인터페이스의 `terminal`과 `--force-login`을 사용하지 않는다. 이 첫 인증이 성공하면 Open API URL과 Access Key를 `${CODESCROLL_TM_INSTALL_PATH}/agent_kit/open-api-credentials.json`에 캐시해 다음 실행부터 재사용한다.
 - 사용자의 커버리지 빌드 요청은 Open API에는 사용자가 알려준(또는 캐시 파일의) 메인 웹 서버 URL, Java 계측에는 제품이 생성했거나 사용자가 선택한 `cover_jacov.json.url`을 사용하여 해당 작업의 빌드 경로·파일명·도구 정보·계측 분석 정보를 전송하는 것까지 허용한다. 입력으로 정하지 않은 다른 서버로 작업 범위를 확대하지 않는다.
-- Access Key와 Java key를 명령 인수·작업 파일·로그·응답에 남기지 않는다. 예외적으로 Java 설정이 없을 때는 [Java 설정 생성 절차](references/java.md)에 따라 실행 계정 홈의 `cover_jacov.json`에 Java key와 URL만 저장하고, 첫 Open API 인증이 성공했을 때는 위와 같이 `agent_kit/open-api-credentials.json`에 Access Key와 Open API URL만 저장한다. 두 파일 모두 한 번만 생성하며 이후 실행에서 자동으로 덮어쓰지 않는다. 입력을 위한 새 콘솔을 열지 않는다.
+- Access Key와 Java key를 명령 인수·작업 파일·로그·응답에 남기지 않는다. 예외적으로 Java 설정이 없을 때는 [Java 설정 생성 절차](${KIT_SKILL_ROOT}/references/java.md)에 따라 실행 계정 홈의 `cover_jacov.json`에 Java key와 URL만 저장하고, 첫 Open API 인증이 성공했을 때는 위와 같이 `agent_kit/open-api-credentials.json`에 Access Key와 Open API URL만 저장한다. 두 파일 모두 한 번만 생성하며 이후 실행에서 자동으로 덮어쓰지 않는다. 입력을 위한 새 콘솔을 열지 않는다.
 - Open API는 `curl`로 호출한다. 기본 실행에서는 `-k`를 사용하여 인증서 체인과 hostname을 검사하지 않는다. 이 정책은 사용자가 제공한(또는 캐시 파일의) 메인 웹 서버 URL로 생성한 무결성 보호된 작업의 Open API 원점에만 적용한다. 엄격한 검증을 요청받으면 새 작업에 `--verify-tls`를 사용한다.
 
   Local Agent는 별도의 Java 프로세스이므로 `curl -k`의 영향을 받지 않는다. Agent 원점이 HTTP이면 인증서 조회와 truststore 생성을 하지 않는다. HTTPS이면 작업에서 처음 제시된 미검증 인증서를 임시 truststore에 넣어 신뢰할 수 있지만, 인증서의 hostname 검사는 Agent가 그대로 수행한다. 인증서가 서버 주소를 포함하지 않으면 즉시 중단하고 인증서 또는 서버 주소를 바로잡도록 안내한다. 스킬에 별도 Java 보조 프로그램을 넣거나 시스템 truststore·hosts·Agent 설치 설정을 바꾸지 않는다.
-- 인증과 API 사용 범위와 상세 규칙은 [references/security-and-api.md](references/security-and-api.md)를 읽고 따른다. 스킬 코드를 수정하거나 환경 지원을 확장할 때만 [references/architecture.md](references/architecture.md)를 추가로 읽는다.
+- 인증과 API 사용 범위와 상세 규칙은 [references/security-and-api.md](${KIT_SKILL_ROOT}/references/security-and-api.md)를 읽고 따른다. 스킬 코드를 수정하거나 환경 지원을 확장할 때만 [references/architecture.md](${KIT_SKILL_ROOT}/references/architecture.md)를 추가로 읽는다.
 
 ## 반드시 지켜야 할 규칙
 
@@ -84,11 +86,11 @@ C/C++, C#, Java의 원본 빌드 방법을 확인하고 COVER 커버리지 빌�
 
 ### 원본 빌드와 실제 도구 확인
 
-- 모든 환경의 빌드 계획은 처음부터 사용자의 현재 실행 OS에 맞춰 작성한다. 공통 판단 요청의 `executionHost`를 기준으로 사용 가능한 명령·도구·셸·환경 초기화를 선택한다. 확보된 프로젝트 근거를 사용하며 CI 존재를 전제하지 않는다. 실행 직전 검증은 판단 누락·변경을 확인한다. [공통 계획 기준](references/discovery-and-planning.md#계획의-기준-현재-실행-os)과 [결정 형식](references/decision-contract.md#실행-환경-판단)을 따른다.
+- 모든 환경의 빌드 계획은 처음부터 사용자의 현재 실행 OS에 맞춰 작성한다. 공통 판단 요청의 `executionHost`를 기준으로 사용 가능한 명령·도구·셸·환경 초기화를 선택한다. 확보된 프로젝트 근거를 사용하며 CI 존재를 전제하지 않는다. 실행 직전 검증은 판단 누락·변경을 확인한다. [공통 계획 기준](${KIT_SKILL_ROOT}/references/discovery-and-planning.md#계획의-기준-현재-실행-os)과 [결정 형식](${KIT_SKILL_ROOT}/references/decision-contract.md#실행-환경-판단)을 따른다.
 
 - 상세 로그(verbose/diagnostic)를 남기는 원본 빌드를 실제 수행해 컴파일러, 링커, 아카이버와 최종 산출물을 확인한다. PATH·프로젝트 속성·기존 Agent 설정만으로 실제 도구를 확정하지 않는다.
 - CMake·직접 Make·Visual Studio의 커버리지 명령은 성공한 원본 계획의 명령을 복사해 만든다. 실행 파일, 작업 디렉터리, 고객 옵션·변수·타깃·프리셋과 환경을 유지하고 래퍼 관련 설정을 추가하거나 교체한다. 기존 clean/rebuild 절차, Visual Studio의 원본·커버리지 구성 선택과 확인된 SDK 보조 설정, 로그 기록도 유지한다. 원본과 별도인 커버리지 구성을 선택했다면 해당 구성 속성만 선택값으로 바꾼다. 파일 수정 후 재시도와 성공 후 수동 재실행 명령에도 같은 기준을 적용한다. 셸 스크립트의 인자를 빌드 도구 인자로 간주하거나 스크립트를 임의의 표준 명령으로 대체하지 않는다.
-- 추가 configure 옵션은 실패를 예상해 미리 넣지 않는다. 원본 명령·프리셋에 있던 옵션과 실패 후 보완 옵션을 구분한다. CMake의 `coverageInjection.configureArguments`에 새 보완 옵션을 넣으려면 실제 configure 또는 후속 빌드 실패를 확인하고, 현재 작업 로그와 변경 이유를 `coverageOptionRecovery`에 기록한다. 재사용할 성공 설정이 없는 첫 시도에는 빈 배열로 둔다. 기존 성공 프로필이 재사용 검사를 통과한 경우에는 같은 보완 옵션을 유지하며, 이전 실패 기록을 현재 작업의 기록으로 고치지 않는다. Make·Visual Studio·STM32CubeIDE·C#·Java에서도 고객의 빌드 범위나 테스트를 임의로 줄이지 않는다. 정상적인 래퍼·Toolbox·JACOV·런타임 연결과 기존 restore·clean/rebuild는 예방적 우회가 아니므로 그대로 수행한다. 상세 기준은 [원본 명령 보존과 실패 후 보완](references/original-build-commands.md#원본-명령-보존과-실패-후-보완)을 따른다.
+- 추가 configure 옵션은 실패를 예상해 미리 넣지 않는다. 원본 명령·프리셋에 있던 옵션과 실패 후 보완 옵션을 구분한다. CMake의 `coverageInjection.configureArguments`에 새 보완 옵션을 넣으려면 실제 configure 또는 후속 빌드 실패를 확인하고, 현재 작업 로그와 변경 이유를 `coverageOptionRecovery`에 기록한다. 재사용할 성공 설정이 없는 첫 시도에는 빈 배열로 둔다. 기존 성공 프로필이 재사용 검사를 통과한 경우에는 같은 보완 옵션을 유지하며, 이전 실패 기록을 현재 작업의 기록으로 고치지 않는다. Make·Visual Studio·STM32CubeIDE·C#·Java에서도 고객의 빌드 범위나 테스트를 임의로 줄이지 않는다. 정상적인 래퍼·Toolbox·JACOV·런타임 연결과 기존 restore·clean/rebuild는 예방적 우회가 아니므로 그대로 수행한다. 상세 기준은 [원본 명령 보존과 실패 후 보완](${KIT_SKILL_ROOT}/references/original-build-commands.md#원본-명령-보존과-실패-후-보완)을 따른다.
 - COVER 커버리지 빌드 산출물 절대 경로는 원본 산출물 절대 경로와 같아야 한다. 작업 기록 디렉터리는 로그·계획·JSON에만 사용하고 다른 복제 저장소, 경로 별칭, 임시 커버리지 출력 경로를 만들지 않는다.
 
 ### C/C++ 래퍼와 글루 코드 컴파일러
@@ -111,30 +113,30 @@ C/C++, C#, Java의 원본 빌드 방법을 확인하고 COVER 커버리지 빌�
 ### 아카이브 처리 정책
 
 원본 C/C++ 도구 검토에 `archiveReview`를 포함한다. 모델이 최종 링크 명령·RSP·객체의 소스 출처·아카이브 생성과 소비 관계를 읽어 측정 대상 객체가 직접 전달되는지 모두 아카이브를 거치는지 판단한다. 모두 아카이브로 전달되며 최종 EXE/DLL을 COVER 모듈로 만들어야 하면 `tu`, 직접 측정 대상 객체와 독립 아카이브 모듈을 유지하는 구조이면 `module`을 검토한다. 혼합 입력의 TU 귀속과 타깃별 요구 충돌도 검토하며, 파일명·아카이브 분류·단순 `.o` 존재만으로 자동 결정하지 않는다.
-모델은 예상 최종 모듈 구성과 선택 근거를 설명하고 `requiredMode`를 제출한다. 스크립트는 모드를 추론하지 않고 명시된 판단과 현재 설정·실행 모드의 일치 여부를 검증한다. `KEEP`은 필요 모드와 모두 일치할 때만 허용한다. 상세 판단 순서와 제품 동작 근거는 [원본 빌드 명령 문서](references/original-build-commands.md#모델의-판단-순서)를 따른다. 근거 부족은 추가 조사하고, 사용자 의도가 꼭 필요한 경우에만 질문한다. 빌드 후 계측 검사를 추가하지 않는다.
+모델은 예상 최종 모듈 구성과 선택 근거를 설명하고 `requiredMode`를 제출한다. 스크립트는 모드를 추론하지 않고 명시된 판단과 현재 설정·실행 모드의 일치 여부를 검증한다. `KEEP`은 필요 모드와 모두 일치할 때만 허용한다. 상세 판단 순서와 제품 동작 근거는 [원본 빌드 명령 문서](${KIT_SKILL_ROOT}/references/original-build-commands.md#모델의-판단-순서)를 따른다. 근거 부족은 추가 조사하고, 사용자 의도가 꼭 필요한 경우에만 질문한다. 빌드 후 계측 검사를 추가하지 않는다.
 Agent 전체에 적용되는 모드 변경과 재시작은 명시적 사용자 승인 범위에서만 실행한다.
 기존 승인이 있으면 재질문하지 않고 USER 결정으로 기록한다. 다른 빌드 중에는 재시작하지 않는다.
 재사용 설정의 archivePolicy 요구사항과 현재 Agent 모드가 다르면 변경 승인 절차를 다시 따른다.
 
 ### Agent 매핑과 호출 확인
 
-Local Agent가 필요한 작업은 포트 검사뿐 아니라 Agent 준비·소유권 확인까지 Agent 호스트의 프로세스와 네트워크를 볼 수 있는 실행 환경에서 진행한다. 격리된 환경이면 원본 빌드 뒤 첫 Agent 작업에 도달하기 전에 같은 job을 호스트에서 재개한다. 구체적인 권한 처리 기준은 [일반 Agent 시작](references/security-and-api.md#일반-agent-시작)을 따른다.
+Local Agent가 필요한 작업은 포트 검사뿐 아니라 Agent 준비·소유권 확인까지 Agent 호스트의 프로세스와 네트워크를 볼 수 있는 실행 환경에서 진행한다. 격리된 환경이면 원본 빌드 뒤 첫 Agent 작업에 도달하기 전에 같은 job을 호스트에서 재개한다. 구체적인 권한 처리 기준은 [일반 Agent 시작](${KIT_SKILL_ROOT}/references/security-and-api.md#일반-agent-시작)을 따른다.
 
-단, CMake의 Visual Studio generator는 아래 Visual Studio와 동일한 이름·매핑 재사용·충돌 처리 정책을 사용한다. CMake·Make는 원본 도구의 경로와 역할이 일치하는 기존 등록을 재사용한다. 없으면 새 등록을 만들며, 이때 래퍼 이름은 `cs + 원본 파일명`으로 정한다. 선택한 래퍼는 명령행으로 주입한다. 경로 확인, 이름 충돌과 복수 후보 처리는 [래퍼 매핑](references/gcc-cmake-make.md#래퍼-매핑)을 따른다.
+단, CMake의 Visual Studio generator는 아래 Visual Studio와 동일한 이름·매핑 재사용·충돌 처리 정책을 사용한다. CMake·Make는 원본 도구의 경로와 역할이 일치하는 기존 등록을 재사용한다. 없으면 새 등록을 만들며, 이때 래퍼 이름은 `cs + 원본 파일명`으로 정한다. 선택한 래퍼는 명령행으로 주입한다. 경로 확인, 이름 충돌과 복수 후보 처리는 [래퍼 매핑](${KIT_SKILL_ROOT}/references/gcc-cmake-make.md#래퍼-매핑)을 따른다.
 
 Visual Studio·STM32CubeIDE는 원본 도구와 같은 이름의 래퍼를 사용한다. 해당 이름의 매핑이 없으면 생성하고 다른 이름의 등록은 보존한다. Visual Studio는 `ExecutablePath`, STM32CubeIDE는 PATH로 주입한다. STM32의 절대 경로 도구 명령은 백업 후 같은 이름의 래퍼 경로로 바꾼다. 별칭 지원을 위한 MSBuild 속성이나 CDT 명령 변경은 추가하지 않는다.
 
 모든 네이티브 빌드는 기존 매핑을 보존하고, 새 매핑에 사용할 ToolChainInfo의 호환성, 실행 전 래퍼 설정과 성공 후 재사용 설정의 적용 결과를 확인한다. C# Toolbox와 Java JACOV에는 이 래퍼 명명 규칙을 적용하지 않는다.
 
-CMake·Make에서 새 래퍼 이름이 사용 중이면 비어 있는 `cs2-<원본 파일명>` 등의 이름으로 등록한다. Visual Studio·STM32CubeIDE에서 같은 이름이 다른 도구나 역할에 연결돼 있으면 `WAITING_USER`로 대기하며 기존 경로·역할과 이번 원본 빌드의 관찰 경로·역할을 사용자에게 보여준다. 사용자가 경로 변경을 선택한 경우에만 [기존 매핑 충돌 처리](references/security-and-api.md#기존-매핑-충돌-처리)를 따른다. 기존 매핑에 맞추기 위해 원본 빌드 도구를 자동 변경하지 않는다.
+CMake·Make에서 새 래퍼 이름이 사용 중이면 비어 있는 `cs2-<원본 파일명>` 등의 이름으로 등록한다. Visual Studio·STM32CubeIDE에서 같은 이름이 다른 도구나 역할에 연결돼 있으면 `WAITING_USER`로 대기하며 기존 경로·역할과 이번 원본 빌드의 관찰 경로·역할을 사용자에게 보여준다. 사용자가 경로 변경을 선택한 경우에만 [기존 매핑 충돌 처리](${KIT_SKILL_ROOT}/references/security-and-api.md#기존-매핑-충돌-처리)를 따른다. 기존 매핑에 맞추기 위해 원본 빌드 도구를 자동 변경하지 않는다.
 
-- 일반 네이티브 빌드의 ToolChainInfo는 `getToolChainInfos` 전체 응답과 실제 컴파일러 경로·`--version`·`-dumpmachine` 증거를 모델이 비교해 선택한다. 이 선택은 매핑이 없는 컴파일러에만 수행한다. 실제 원본 도구와 역할이 일치하는 기존 매핑은 ToolChainInfo, 원본 경로 표기, 래퍼 이름, 측정 기준과 인코딩을 변경하지 않고 사용한다. 더 적합해 보이는 정의가 있어도 재선택하지 않는다. `WAITING_MODEL`의 `TOOLCHAIN_INFO` 결정을 같은 작업에서 재개하며, OS/ABI·계열·버전·아키텍처가 맞는 정의가 없거나 정보가 부족하면 사용자에게 넘긴다. Linux와 MinGW를 GCC 버전·비트 수만 같다는 이유로 대체하지 않는다. 결정 형식은 [ToolChainInfo 선택](references/decision-contract.md#toolchaininfo-선택)을 따른다. STM32CubeIDE의 지정 템플릿 기반 정의 선택·생성 절차는 유지한다.
+- 일반 네이티브 빌드의 ToolChainInfo는 `getToolChainInfos` 전체 응답과 실제 컴파일러 경로·`--version`·`-dumpmachine` 증거를 모델이 비교해 선택한다. 이 선택은 매핑이 없는 컴파일러에만 수행한다. 실제 원본 도구와 역할이 일치하는 기존 매핑은 ToolChainInfo, 원본 경로 표기, 래퍼 이름, 측정 기준과 인코딩을 변경하지 않고 사용한다. 더 적합해 보이는 정의가 있어도 재선택하지 않는다. `WAITING_MODEL`의 `TOOLCHAIN_INFO` 결정을 같은 작업에서 재개하며, OS/ABI·계열·버전·아키텍처가 맞는 정의가 없거나 정보가 부족하면 사용자에게 넘긴다. Linux와 MinGW를 GCC 버전·비트 수만 같다는 이유로 대체하지 않는다. 결정 형식은 [ToolChainInfo 선택](${KIT_SKILL_ROOT}/references/decision-contract.md#toolchaininfo-선택)을 따른다. STM32CubeIDE의 지정 템플릿 기반 정의 선택·생성 절차는 유지한다.
 
-- 일반 Agent 시작은 Windows의 `bin/run_agent_controller.cmd`, Linux의 `bin/cvctl.sh start`를 사용한다. 이미 실행 중인 Agent의 재사용과 준비 상태 검증은 유지한다. 구체적인 실행 방식과 하드웨어 ID 생성용 임시 실행의 차이는 [Agent 시작 절차](references/security-and-api.md#일반-agent-시작)를 따른다.
+- 일반 Agent 시작은 Windows의 `bin/run_agent_controller.cmd`, Linux의 `bin/cvctl.sh start`를 사용한다. 이미 실행 중인 Agent의 재사용과 준비 상태 검증은 유지한다. 구체적인 실행 방식과 하드웨어 ID 생성용 임시 실행의 차이는 [Agent 시작 절차](${KIT_SKILL_ROOT}/references/security-and-api.md#일반-agent-시작)를 따른다.
 
 - Agent가 없으면 Open API `createAgent`로 생성하고, 원본 빌드에서 관찰한 컴파일러·링커·아카이버 매핑은 기존 항목을 그대로 유지하고 없는 항목만 `updateAgent.toolChains`로 추가한 뒤 `getAgent`로 재검증한다. 새 컴파일러 매핑에는 `GET /v1/toolchain-infos`에서 선택한 호환 `toolChainInfoId`를 넣는다. 링커·아카이버는 컴파일러 정의를 참조하지 않으므로 이 필드를 보내지 않으며, 조회 응답의 `toolChainInfo=null`을 정상으로 처리한다.
 
-  여기서 Agent의 `toolChains` 매핑과 서버의 ToolChainInfo 정의를 구분한다. Open API는 정의 자체의 생성·수정도 지원한다. 기존 호환 정의를 우선 재사용한다. STM32CubeIDE에서 호환 정의가 없으면 [지정된 파서 템플릿](references/stm32cubeide.md#toolchaininfo-파서-본문)으로 새 정의를 생성한다. 그 밖의 환경은 `USER` 소유 `WAITING_USER`로 중단하여 정의를 준비하도록 안내한다. 공유 정의는 자동 수정하지 않으며 상세 제한은 [Open API 요청과 Agent 설정](references/security-and-api.md#open-api-요청과-agent-설정)을 따른다.
+  여기서 Agent의 `toolChains` 매핑과 서버의 ToolChainInfo 정의를 구분한다. Open API는 정의 자체의 생성·수정도 지원한다. 기존 호환 정의를 우선 재사용한다. STM32CubeIDE에서 호환 정의가 없으면 [지정된 파서 템플릿](${KIT_SKILL_ROOT}/references/stm32cubeide.md#toolchaininfo-파서-본문)으로 새 정의를 생성한다. 그 밖의 환경은 `USER` 소유 `WAITING_USER`로 중단하여 정의를 준비하도록 안내한다. 공유 정의는 자동 수정하지 않으며 상세 제한은 [Open API 요청과 Agent 설정](${KIT_SKILL_ROOT}/references/security-and-api.md#open-api-요청과-agent-설정)을 따른다.
 - 원본 명령의 컴파일러·링커 옵션이 `@response-file`에 들어 있으면 제한된 로컬 파일 내용을 읽어 역할과 산출물을 판정하고, 읽은 파일의 경로·크기·SHA-256을 원본 도구 증거에 남긴다. RSP 내용을 셸 명령으로 실행하지 않는다.
 - Windows 네이티브 로그의 bare 실행 이름은 `.exe` 생략을 허용해 래퍼 basename과 비교하되, 절대·상대 경로가 포함된 실행 토큰은 basename만으로 통과시키지 말고 선택된 래퍼의 실제 경로와 일치하는지 계속 검증한다.
 
@@ -155,7 +157,7 @@ CMake·Make에서 새 래퍼 이름이 사용 중이면 비어 있는 `cs2-<원�
 
 - C/C++·STM32CubeIDE·C#은 현재 PC의 Agent를 재사용하거나 등록하고 실행 준비를 별도 검증한다. Java는 Local Agent 설치본과 유효한 `cover_jacov.json`을 요구하지만, 커버리지 빌드만으로 Local Agent를 시작하지 않는다.
 
-  Java 소스 계측은 JACOV로 수행한다. `addDependencyJavaLib`·`javaLibJarDir`는 런타임 결정에 따라 설정한다. LOWER의 제품 의존성 추가를 선택하면 활성화하고, Agent·직접 의존성 연결·실행 없음이면 자동 추가를 끈다. 원본 명령에서 테스트·프로그램뿐 아니라 빌드 도구의 버전 조회·코드 생성·패키징이 계측 클래스를 실행하는지도 확인한다. `javaBuildRuntime` 결정으로 해당 JVM과 클래스 로더에 맞는 LOWER 또는 생성된 JavaLib Agent를 선택한다. 기존 옵션 주입이 어려우면 모델이 검토한 BUILD_FILES 변경으로 실행 옵션·classpath를 연결한다. 프로젝트 의존성이 Maven 플러그인 realm이나 Gradle buildscript/daemon에 전달된다고 가정하지 않는다. 해당 JVM에서 계측 클래스가 실행되면 모델이 실제 로더와 지원되는 적용 지점을 별도로 확인한다. 전역 JVM 환경변수로 모든 프로세스에 일괄 주입하지 않으며 기존 JVM 옵션과 테스트 범위를 보존한다. 빌드와 별도의 측정 실행을 요청받으면 실행 환경을 다시 확인하여 LOWER 또는 JavaLib Agent 중 하나를 사용한다. 자세한 적용 조건은 [Java 빌드 문서](references/java.md)를 따른다.
+  Java 소스 계측은 JACOV로 수행한다. `addDependencyJavaLib`·`javaLibJarDir`는 런타임 결정에 따라 설정한다. LOWER의 제품 의존성 추가를 선택하면 활성화하고, Agent·직접 의존성 연결·실행 없음이면 자동 추가를 끈다. 원본 명령에서 테스트·프로그램뿐 아니라 빌드 도구의 버전 조회·코드 생성·패키징이 계측 클래스를 실행하는지도 확인한다. `javaBuildRuntime` 결정으로 해당 JVM과 클래스 로더에 맞는 LOWER 또는 생성된 JavaLib Agent를 선택한다. 기존 옵션 주입이 어려우면 모델이 검토한 BUILD_FILES 변경으로 실행 옵션·classpath를 연결한다. 프로젝트 의존성이 Maven 플러그인 realm이나 Gradle buildscript/daemon에 전달된다고 가정하지 않는다. 해당 JVM에서 계측 클래스가 실행되면 모델이 실제 로더와 지원되는 적용 지점을 별도로 확인한다. 전역 JVM 환경변수로 모든 프로세스에 일괄 주입하지 않으며 기존 JVM 옵션과 테스트 범위를 보존한다. 빌드와 별도의 측정 실행을 요청받으면 실행 환경을 다시 확인하여 LOWER 또는 JavaLib Agent 중 하나를 사용한다. 자세한 적용 조건은 [Java 빌드 문서](${KIT_SKILL_ROOT}/references/java.md)를 따른다.
 
   이때 Agent online·Java listener 또는 Java Agent 배포·연결 준비를 각각 검증한다.
 - 설정 파일이나 사전 확인만으로 빌드 성공을 선언하지 않는다. 커버리지 빌드 명령을 실제 실행하고 종료 코드를 확인한다.
@@ -175,10 +177,10 @@ CMake·Make에서 새 래퍼 이름이 사용 중이면 비어 있는 `cs2-<원�
 
    여러 실행 계획이 남으면 `WAITING_MODEL`에 제시된 증거의 내용과 관계를 해석하고, 프로젝트 근거로도 정할 수 없을 때만 사용자에게 후보 차이를 제시한다.
 
-   한 작업에서는 선택한 환경의 파이프라인만 실행한다. 같은 환경에 속한 여러 프로젝트·모듈을 함께 빌드하는 경우와 서로 다른 환경을 순회하는 경우는 구분한다. 자세한 범위는 [혼합 저장소에서 한 작업이 처리하는 범위](references/workflow.md#혼합-저장소에서-한-작업이-처리하는-범위)를 따른다.
+   한 작업에서는 선택한 환경의 파이프라인만 실행한다. 같은 환경에 속한 여러 프로젝트·모듈을 함께 빌드하는 경우와 서로 다른 환경을 순회하는 경우는 구분한다. 자세한 범위는 [혼합 저장소에서 한 작업이 처리하는 범위](${KIT_SKILL_ROOT}/references/workflow.md#혼합-저장소에서-한-작업이-처리하는-범위)를 따른다.
 3. 네이티브, C#, Java 모두 `cover-original-build-plan/v1` 데이터 형식과 무결성 검증 규칙을 사용한다. 사용자 제공 계획은 가장 먼저 검증해 실행하고, 고객의 goal·task·프로필·속성, 작업 디렉터리와 환경 초기화를 임의의 표준 명령으로 바꾸지 않는다.
 
-   결정 파일과 원본 계획을 [references/decision-contract.md](references/decision-contract.md)에 따라 작성하고, 같은 `job.json`으로 작업을 재개한다.
+   결정 파일과 원본 계획을 [references/decision-contract.md](${KIT_SKILL_ROOT}/references/decision-contract.md)에 따라 작성하고, 같은 `job.json`으로 작업을 재개한다.
 
    `ORIGINAL_BUILD_PLAN_REQUIRED`의 `decisionOwner`가 `MODEL`이면 빌드 실패가 아니라 후속 판단 요청이다. 선택한 빌드 경로와 관련 증거를 읽고 계획을 제출한 뒤, 실행 중인 이전 호출이 종료된 것을 확인하여 같은 작업을 재개한다. Makefile 선택만으로 결정을 완료했다고 보고하지 않는다. 해결되지 않은 같은 요청을 변경 없이 반복하지 말고, 부족한 증거·도구 또는 사용자 선택을 구체적으로 보고한다.
 
@@ -200,13 +202,13 @@ CMake·Make에서 새 래퍼 이름이 사용 중이면 비어 있는 `cs2-<원�
    보조 스크립트만 존재하면 `APPLIED`로 판정하지 않는다.
 9. `workflow-state.json.result.buildSummary`와 최종 채팅에 빌드 시스템, 대상·구성·타깃, 실제 커버리지 명령, 작업 경로와 산출물, 설정을 유지하고 재사용하는 방법과 이후 수동 빌드 방법을 같은 형식으로 보고한다. Java 성공 보고에는 빌드 중 실행 JVM에 런타임을 적용했는지와 적용 대상을 밝힌다. 이후 별도로 실행할 때 사용할 Local Agent 연동(LOWER)과 JavaLib Agent 방식도 안내하되 두 방식을 동시에 적용하지 않는다.
 
-공통 실행에서는 [references/workflow.md](references/workflow.md)만 먼저 읽는다. 다음 참조 문서는 해당 조건에서만 읽는다.
+공통 실행에서는 [references/workflow.md](${KIT_SKILL_ROOT}/references/workflow.md)만 먼저 읽는다. 다음 참조 문서는 해당 조건에서만 읽는다.
 
-- 후보가 여러 개이거나 명령 추론이 필요함: [references/discovery-and-planning.md](references/discovery-and-planning.md)
-- 사용자 명령 구조화 또는 원본 계획 검증이 필요함: [references/original-build-commands.md](references/original-build-commands.md)
-- 환경조사 JSON을 생성·진단함: [references/environment-survey.md](references/environment-survey.md)
-- 중단 작업 재개, 반복 실행 또는 성능 진단이 필요함: [references/performance.md](references/performance.md)
-- 최종 요약 또는 보고 형식과 작성 규칙을 진단함: [references/build-reporting.md](references/build-reporting.md)
+- 후보가 여러 개이거나 명령 추론이 필요함: [references/discovery-and-planning.md](${KIT_SKILL_ROOT}/references/discovery-and-planning.md)
+- 사용자 명령 구조화 또는 원본 계획 검증이 필요함: [references/original-build-commands.md](${KIT_SKILL_ROOT}/references/original-build-commands.md)
+- 환경조사 JSON을 생성·진단함: [references/environment-survey.md](${KIT_SKILL_ROOT}/references/environment-survey.md)
+- 중단 작업 재개, 반복 실행 또는 성능 진단이 필요함: [references/performance.md](${KIT_SKILL_ROOT}/references/performance.md)
+- 최종 요약 또는 보고 형식과 작성 규칙을 진단함: [references/build-reporting.md](${KIT_SKILL_ROOT}/references/build-reporting.md)
 
 ## 모든 C/C++ 환경의 원본 툴체인 모델 판단
 
@@ -220,17 +222,17 @@ PATH에서 같은 이름의 실행 파일이 발견돼도 실행 근거가 되�
 
 ## 환경별 분기
 
-- Visual Studio/MSBuild: [references/visual-studio.md](references/visual-studio.md)
-- CMake 또는 직접 Make: [references/gcc-cmake-make.md](references/gcc-cmake-make.md)
-- STM32CubeIDE: [references/stm32cubeide.md](references/stm32cubeide.md)
-- C# COVER Toolbox: [references/csharp.md](references/csharp.md)
-- Java JACOV CLI/Maven/Gradle: [references/java.md](references/java.md)
+- Visual Studio/MSBuild: [references/visual-studio.md](${KIT_SKILL_ROOT}/references/visual-studio.md)
+- CMake 또는 직접 Make: [references/gcc-cmake-make.md](${KIT_SKILL_ROOT}/references/gcc-cmake-make.md)
+- STM32CubeIDE: [references/stm32cubeide.md](${KIT_SKILL_ROOT}/references/stm32cubeide.md)
+- C# COVER Toolbox: [references/csharp.md](${KIT_SKILL_ROOT}/references/csharp.md)
+- Java JACOV CLI/Maven/Gradle: [references/java.md](${KIT_SKILL_ROOT}/references/java.md)
 
 선택한 환경의 참조 문서만 추가로 읽는다. Visual Studio의 현재 빌드 구성(Active Configuration)을 DTE/EnvDTE로 조회하거나 IDE를 실행하지 않는다. CMake generator가 Ninja·Makefiles·Visual Studio여도 CMake 진입점이면 `CMAKE`로 처리하며, CMake 소유 관계가 없는 직접 Ninja는 지원하지 않는다.
 
 ## 스크립트 역할
 
-모델은 빌드 작업에 `cover_workflow_runner.py`와 `cover_auth.py`를 진입점으로 사용한다. 위 C/C++ 분석 오류 복구로 전환한 동안에는 복구 스킬의 진입점과 절차를 사용하고, 복구 후 빌드 실행기로 돌아온다. 전체 단계는 `${KIT_SKILL_ROOT}/scripts/cover_build/workflow.py`, 환경별 흐름은 `${KIT_SKILL_ROOT}/scripts/cover_build/pipelines/`에 있다. 서버 연동, 상태·증거, 저수준 호환 계층의 책임과 확장 규칙은 [references/architecture.md](references/architecture.md)를 따른다.
+모델은 빌드 작업에 `cover_workflow_runner.py`와 `cover_auth.py`를 진입점으로 사용한다. 위 C/C++ 분석 오류 복구로 전환한 동안에는 복구 스킬의 진입점과 절차를 사용하고, 복구 후 빌드 실행기로 돌아온다. 전체 단계는 `${KIT_SKILL_ROOT}/scripts/cover_build/workflow.py`, 환경별 흐름은 `${KIT_SKILL_ROOT}/scripts/cover_build/pipelines/`에 있다. 서버 연동, 상태·증거, 저수준 호환 계층의 책임과 확장 규칙은 [references/architecture.md](${KIT_SKILL_ROOT}/references/architecture.md)를 따른다.
 
 정확한 명령과 JSON은 스크립트 구현을 기준으로 하고 MD에는 판정 정책과 반드시 유지할 조건만 유지한다.
 
