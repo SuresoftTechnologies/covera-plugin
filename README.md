@@ -94,7 +94,7 @@ The skills are instructions; the code they run is the Agent Kit's scripts, which
 
 - COVERA sends nothing to Suresoft Technologies and has no telemetry.
 - It connects only to the COVER server you provide, with your Access Key, and registers this machine's Local Agent and its toolchains on the server when needed. Toolchain recovery sends the source path, this machine's MAC address, the compiler ID, and the proposed configuration to the server so the server can run the PA. By default, the certificate is not verified, because COVER servers often use internal certificates. Pass `--verify-tls` to require verification.
-- After the first successful authentication, the server URL and Access Key are saved in plain text to `<CODESCROLL_TM_INSTALL_PATH>/agent_kit/open-api-credentials.json` so you aren't asked again. Delete the file to stop reuse. The Access Key is never written to logs.
+- After the first successful authentication, the server URL and the Access Key, in the encrypted form COVER issues it, are saved to `<CODESCROLL_TM_INSTALL_PATH>/agent_kit/oac.json` so you aren't asked again. Delete the file to stop reuse. The Access Key is never written to logs.
 - For Java, `~/cover_jacov.json` is created when missing.
 - Its output, such as file paths, build logs, and coverage results, appears in your coding agent session and is sent to the AI model provider by your coding agent client.
 - Data that COVER itself keeps follows COVER's own data handling policy.

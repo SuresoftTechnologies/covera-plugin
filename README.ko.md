@@ -94,7 +94,7 @@ COVERA는 COVERA Agent Kit이 포함된 COVER EE Local Agent가 설치된 환경
 
 - Suresoft Technologies로 어떤 데이터도 보내지 않으며, 텔레메트리도 수집하지 않습니다.
 - 사용자가 알려 준 COVER 서버에만 Access Key로 접속하며, 필요하면 서버에 이 PC의 Local Agent와 툴체인을 등록합니다. 툴체인 복구는 서버가 PA를 실행할 수 있도록 소스 경로, 이 PC의 MAC 주소, 컴파일러 ID, 수정한 설정을 서버로 보냅니다. 사내 인증서를 쓰는 환경이 많아 기본적으로 인증서를 검증하지 않습니다. 검증이 필요하면 `--verify-tls`를 지정합니다.
-- 첫 인증에 성공하면 서버 주소와 Access Key를 `<CODESCROLL_TM_INSTALL_PATH>/agent_kit/open-api-credentials.json`에 평문으로 저장해 다음부터 다시 묻지 않습니다. 저장된 값을 쓰지 않으려면 이 파일을 삭제하세요. Access Key는 로그에 남기지 않습니다.
+- 첫 인증에 성공하면 서버 주소와 COVER가 암호화된 형태로 발급한 Access Key를 `<CODESCROLL_TM_INSTALL_PATH>/agent_kit/oac.json`에 저장해 다음부터 다시 묻지 않습니다. 저장된 값을 쓰지 않으려면 이 파일을 삭제하세요. Access Key는 로그에 남기지 않습니다.
 - Java 프로젝트에서는 `~/cover_jacov.json`이 없으면 새로 만듭니다.
 - 파일 경로, 빌드 로그, 커버리지 결과 같은 출력은 코딩 에이전트 세션에 표시되며, 코딩 에이전트 클라이언트를 통해 AI 모델 제공자에게 전송됩니다.
 - COVER가 직접 남기는 데이터는 COVER 제품의 데이터 처리 방침을 따릅니다.

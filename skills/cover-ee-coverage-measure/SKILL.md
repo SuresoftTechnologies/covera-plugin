@@ -41,7 +41,7 @@ disable-model-invocation: false
 진입점은 Agent Kit의 `${KIT_SKILL_ROOT}/scripts/measure.py`이며, 같은 Agent Kit에 있는 빌드 스킬의 인증 정보 읽기와 curl 통신 함수를 재사용한다. 별도 빌드 job이나 Local Agent 기동은 필요하지 않다. 다른 플러그인 설치도 필요하지 않다.
 
 - COVER 메인 웹 서버 URL과 Access Key를 사용한다. `CODESCROLL_TM_SERVER_URL`은 Agent용 주소이므로 조회 서버 주소로 사용하지 않는다.
-- 기본적으로 `CODESCROLL_TM_INSTALL_PATH/agent_kit/open-api-credentials.json`의 URL·키를 한 쌍으로 읽는다. 별도 서버 주소를 받으면 캐시 주소와 같은 경우에만 키를 재사용한다.
+- 기본적으로 `CODESCROLL_TM_INSTALL_PATH/agent_kit/oac.json`의 URL·키를 한 쌍으로 읽는다. 별도 서버 주소를 받으면 캐시 주소와 같은 경우에만 키를 재사용한다.
 - 캐시가 없거나 서버가 다르면 필요한 URL·Access Key만 사용자에게 요청한다. `--access-key-stdin`으로 키 한 줄을 표준입력에 전달하며, 명령 인수·파일·로그·채팅 응답에 키를 출력하지 않는다. 이 스킬은 캐시를 새로 만들거나 변경하지 않는다.
 - HTTPS만 사용한다. 기존 covera 정책에 따라 선택한 서버에 한해 인증서 검증을 생략하며, 엄격한 검증 요청에는 `--verify-tls`를 사용한다. 리다이렉트는 따라가지 않는다.
 
